@@ -1,0 +1,178 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH04PE14 Test 1
+      id: ch04pe14-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE14 Test 1
+        setup-command: g++ CH04PE14.cpp -o test
+        command: "./test"
+        input: '2'
+        expected-output: 'Please pay: $5.00'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE14 Test 2
+      id: ch04pe14-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE14 Test 2
+        setup-command: g++ CH04PE14.cpp -o test
+        command: "./test"
+        input: '4.5'
+        expected-output: 'Please pay: $30.00'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE14 Test 3
+      id: ch04pe14-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE14 Test 3
+        setup-command: g++ CH04PE14.cpp -o test
+        command: "./test"
+        input: '15'
+        expected-output: 'Please pay: $60.00'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE16 Test 1
+      id: ch04pe16-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE16 Test 1
+        setup-command: g++ CH04PE16.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          10
+        expected-output: |-
+          Option 3 is the best and the royalty is: 33400.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 31250.00
+          Royalty option 3: 33400.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE16 Test 2
+      id: ch04pe16-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE16 Test 2
+        setup-command: g++ CH04PE16.cpp -o test
+        command: "./test"
+        input: |-
+          4100
+          50
+        expected-output: |-
+          Option 2 is the best and the royalty is: 25625.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 25625.00
+          Royalty option 3: 20700.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE16 Test 3
+      id: ch04pe16-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE16 Test 3
+        setup-command: g++ CH04PE16.cpp -o test
+        command: "./test"
+        input: |-
+          4000
+          50
+        expected-output: |-
+          Options 1 and 2 are the same and give the best royalty, which is: 25000.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 25000.00
+          Royalty option 3: 20000.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE16 Test 4
+      id: ch04pe16-test-4
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE16 Test 4
+        setup-command: g++ CH04PE16.cpp -o test
+        command: "./test"
+        input: |-
+          500
+          10
+        expected-output: |-
+          Option 1 is the best and the royalty is: 25000.00
+          Royalty option 1: 25000.00
+          Royalty option 2: 625.00
+          Royalty option 3: 500.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE22 Test 1
+      id: ch04pe22-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE22 Test 1
+        setup-command: g++ CH04PE22.cpp -o test
+        command: "./test"
+        input: '37'
+        expected-output: 37 is a prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE22 Test 2
+      id: ch04pe22-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE22 Test 2
+        setup-command: g++ CH04PE22 -o test
+        command: "./test"
+        input: '104'
+        expected-output: |-
+          104 is divisible by 2, 13,
+          104 is not a prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH04PE22 Test 3
+      id: ch04pe22-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE22 Test 3
+        setup-command: g++ CH04PE22.cpp -o test
+        command: "./test"
+        input: '806'
+        expected-output: |-
+          806 is divisible by 2, 13, 31.
+          806 is not a prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH04PE14-TEST-1_RESULTS: "${{steps.ch04pe14-test-1.outputs.result}}"
+        CH04PE14-TEST-2_RESULTS: "${{steps.ch04pe14-test-2.outputs.result}}"
+        CH04PE14-TEST-3_RESULTS: "${{steps.ch04pe14-test-3.outputs.result}}"
+        CH04PE16-TEST-1_RESULTS: "${{steps.ch04pe16-test-1.outputs.result}}"
+        CH04PE16-TEST-2_RESULTS: "${{steps.ch04pe16-test-2.outputs.result}}"
+        CH04PE16-TEST-3_RESULTS: "${{steps.ch04pe16-test-3.outputs.result}}"
+        CH04PE16-TEST-4_RESULTS: "${{steps.ch04pe16-test-4.outputs.result}}"
+        CH04PE22-TEST-1_RESULTS: "${{steps.ch04pe22-test-1.outputs.result}}"
+        CH04PE22-TEST-2_RESULTS: "${{steps.ch04pe22-test-2.outputs.result}}"
+        CH04PE22-TEST-3_RESULTS: "${{steps.ch04pe22-test-3.outputs.result}}"
+      with:
+        runners: ch04pe14-test-1,ch04pe14-test-2,ch04pe14-test-3,ch04pe16-test-1,ch04pe16-test-2,ch04pe16-test-3,ch04pe16-test-4,ch04pe22-test-1,ch04pe22-test-2,ch04pe22-test-3
