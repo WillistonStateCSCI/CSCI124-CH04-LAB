@@ -50,36 +50,36 @@ The program then outputs:
 10        
 **Output:**  
 Option 3 is the best and the royalty is: 33400.00  
-Royalty option1: 25000.00  
-Royalty option2: 31250.00  
-Royalty option3: 33400.00  
+Royalty option 1: 25000.00  
+Royalty option 2: 31250.00  
+Royalty option 3: 33400.00  
 ### CH04PE16 Test 2    
 **Input:**  
 4100  
 50      
 **Output:**  
 Option 2 is the best and the royalty is: 25625.00  
-Royalty option1: 25000.00  
-Royalty option2: 25625.00  
-Royalty option3: 20700.00  
+Royalty option 1: 25000.00  
+Royalty option 2: 25625.00  
+Royalty option 3: 20700.00  
 ### CH04PE16 Test 3    
 **Input:**  
 4000  
 50      
 **Output:**  
 Options 1 and 2 are the same and give the best royalty, which is: 25000.00  
-Royalty option1: 25000.00  
-Royalty option2: 25000.00  
-Royalty option3: 20000.00  
+Royalty option 1: 25000.00  
+Royalty option 2: 25000.00  
+Royalty option 3: 20000.00  
 ### CH04PE16 Test 4    
 **Input:**  
 500  
 10    
 **Output:**  
 Option 1 is the best and the royalty is: 25000.00  
-Royalty option1: 25000.00  
-Royalty option2: 625.00  
-Royalty option3: 500.00  
+Royalty option 1: 25000.00  
+Royalty option 2: 625.00  
+Royalty option 3: 500.00  
 ## CH04PE22 Instructions  
 The first 11 prime integers are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, and 31. 
 
@@ -101,7 +101,7 @@ If the number is not prime, then output all the numbers, from the list of the fi
 104 is not a prime.  
 ### CH04PE22 Test 3    
 **Input:**  
-104   
+806     
 **Output:**  
 806 is divisible by 2, 13, 31.  
 806 is not a prime.
